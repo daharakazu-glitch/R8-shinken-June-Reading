@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年度 英語（リーディング）重要語句復習アプリ（共通テスト模試・完全版）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+        @media (min-width: 640px) {
+            .card { padding: 32px; }
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: #0ea5e9; color: white; }
+        .btn-primary:hover { background: #0284c7; }
+        .btn-secondary { background: white; color: #475569; border: 1px solid #e2e8f0; }
+        .btn-secondary:hover { background: #f8fafc; }
+        .btn-green { background: #10b981; color: white; }
+        .btn-green:hover { background: #059669; }
+        .btn-red { background: #ef4444; color: white; }
+        .btn-red:hover { background: #dc2626; }
+        .btn-orange { background: #f97316; color: white; }
+        .btn-orange:hover { background: #ea580c; }
+        .btn-disabled { background: #cbd5e1; color: #94a3b8; cursor: not-allowed; }
+        
+        .hidden { display: none !important; }
+        
+        .quiz-option {
+            border: 2px solid #f1f5f9;
+            padding: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+        .quiz-option:hover { border-color: #0ea5e9; background-color: #f0f9ff; }
+        .quiz-option.correct { border-color: #10b981; background-color: #d1fae5; color: #065f46; }
+        .quiz-option.incorrect { border-color: #ef4444; background-color: #fee2e2; color: #991b1b; }
+        
+        #mic-icon.recording { animation: pulse 1.5s infinite; color: white; }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .word-checkbox {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #0ea5e9;
+            border-radius: 0.25rem;
+            border-color: #cbd5e1;
+        }
+        
+        #word-list::-webkit-scrollbar { width: 6px; }
+        #word-list::-webkit-scrollbar-track { background: transparent; }
+        #word-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <div id="app" class="max-w-4xl mx-auto p-4 sm:p-8">
+        <header class="text-center mb-10">
+            <div class="inline-block p-2 bg-white rounded-2xl shadow-sm mb-4">
+                <span class="px-3 py-1 bg-brand-100 text-brand-600 rounded-lg text-xs font-bold tracking-wider uppercase">2026 Shinken & Zento High Score Prep</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                <span class="text-brand-600">2026年度 共通テスト模試</span><br>
+                英語（リーディング）重要語句復習アプリ
+            </h1>
+            <p class="text-slate-500 text-sm mt-2">進研模試／全統模試の重要解説・語句解説より登場順に全117語を完全収録</p>
+        </header>
+
+        <!-- Setup Section -->
+        <section id="setup-section" class="card space-y-8">
+            <div>
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                    <h2 class="text-xl font-bold text-slate-800 flex items-center">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-full bg-brand-100 text-brand-600 text-sm mr-3">1</span>
+                        語句を選択（全117語）
+                    </h2>
+                    <div class="flex space-x-2 self-end sm:self-auto">
+                        <button id="select-all" class="text-xs font-medium text-brand-600 hover:text-brand-700 hover:bg-brand-50 px-3 py-1.5 rounded-lg transition">すべて選択</button>
+                        <button id="deselect-all" class="text-xs font-medium text-slate-500 hover:text-slate-700 hover:bg-slate-100 px-3 py-1.5 rounded-lg transition">すべて解除</button>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <div id="word-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[50vh] overflow-y-auto pr-2">
+                        <div class="col-span-full text-center text-slate-400 py-8">語彙をロード中...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                    <span class="flex items-center justify-center w-8 h-8 rounded-full bg-brand-100 text-brand-600 text-sm mr-3">2</span>
+                    学習モード
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label class="relative flex items-center p-4 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-all group bg-white">
+                        <input type="radio" name="mode" value="word" class="peer sr-only" checked>
+                        <div class="w-5 h-5 border-2 border-slate-300 rounded-full mr-3 peer-checked:border-brand-500 peer-checked:bg-brand-500"></div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-slate-700">単語・フレーズ</span>
+                            <span class="text-xs text-slate-500">解説の語句をそのまま学習</span>
+                        </div>
+                    </label>
+                    <label class="relative flex items-center p-4 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-all group bg-white">
+                        <input type="radio" name="mode" value="sentence" class="peer sr-only">
+                        <div class="w-5 h-5 border-2 border-slate-300 rounded-full mr-3 peer-checked:border-brand-500 peer-checked:bg-brand-500"></div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-slate-700">例文で学習</span>
+                            <span class="text-xs text-slate-500">全語彙に実戦的なオリジナル例文を追加</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center items-center border-t border-slate-100">
+                <button id="start-learning-btn" class="btn btn-primary w-full sm:w-auto text-lg min-w-[200px]">
+                    <i class="fas fa-play mr-2 text-sm"></i> 学習を開始
+                </button>
+                <button id="quick-test-btn" class="btn btn-orange w-full sm:w-auto text-lg">
+                    <i class="fas fa-random mr-2"></i> ランダムテスト
+                </button>
+                <button id="download-pdf-btn" class="btn btn-green w-full sm:w-auto text-lg">
+                    <i class="fas fa-file-pdf mr-2 text-white"></i> PDF作成
+                </button>
+            </div>
+        </section>
+
+        <!-- Learning Section -->
+        <section id="learning-section" class="card hidden flex flex-col h-auto min-h-[550px]">
+            <div class="flex justify-between items-center mb-6">
+                 <button id="back-to-setup-btn" class="text-sm text-slate-500 hover:text-slate-800 flex items-center transition">
+                    <i class="fas fa-arrow-left mr-2"></i> 戻る
+                </button>
+                <div class="bg-slate-100 px-4 py-1.5 rounded-full">
+                    <span id="progress-indicator" class="text-sm font-bold text-slate-600 font-mono"></span>
+                </div>
+                <div class="w-16"></div>
+            </div>
+            
+            <div class="flex-grow flex flex-col justify-center mb-8">
+                <div id="flashcard-container" class="relative w-full cursor-pointer group">
+                    <div class="relative w-full min-h-[300px] bg-white rounded-2xl border-2 border-slate-100 shadow-sm hover:border-brand-200 transition-all duration-300 flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-full flex flex-col items-center">
+                            <div id="illustration-area" class="hidden mb-6 text-brand-500">
+                                <i class="fas fa-graduation-cap text-5xl opacity-80 animate-bounce"></i>
+                            </div>
+                            <p id="english-text" class="text-3xl sm:text-4xl font-bold text-slate-800 mb-6 leading-tight select-text"></p>
+                            <div id="japanese-wrapper" class="h-auto min-h-[4rem] transition-all duration-300 opacity-0 transform translate-y-4">
+                                <p id="japanese-text" class="text-xl sm:text-2xl text-brand-600 font-medium"></p>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-8 uppercase tracking-widest">カードをクリックして和訳を表示</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="pronunciation-feedback-container" class="mt-6 min-h-[60px]"></div>
+            </div>
+
+            <div class="mt-auto">
+                <div class="flex justify-center items-center space-x-6 mb-8">
+                    <button id="speak-btn" class="btn btn-secondary rounded-full w-14 h-14 p-0 flex items-center justify-center shadow-sm" title="発音を聴く">
+                        <i class="fas fa-volume-up text-xl"></i>
+                    </button>
+                    <button id="record-btn" class="btn btn-red rounded-full w-16 h-16 p-0 flex items-center justify-center shadow-lg" title="発音を録音する">
+                        <i id="mic-icon" class="fas fa-microphone text-2xl"></i>
+                    </button>
+                    <button id="play-recording-btn" class="btn btn-green btn-disabled rounded-full w-14 h-14 p-0 flex items-center justify-center shadow-sm" disabled title="自分の声を聴く">
+                        <i class="fas fa-play text-xl"></i>
+                    </button>
+                </div>
+                <audio id="recording-player" class="hidden"></audio>
+
+                <div class="flex justify-between items-center gap-2">
+                    <button id="prev-btn" class="btn btn-secondary px-4 sm:px-6"><i class="fas fa-chevron-left mr-2"></i> 前へ</button>
+                    <button id="start-test-btn" class="btn btn-primary flex-grow sm:flex-grow-0 px-8 shadow-md">テストへ</button>
+                    <button id="next-btn" class="btn btn-secondary px-4 sm:px-6">次へ <i class="fas fa-chevron-right ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Test Options Section -->
+        <section id="test-options-section" class="card hidden text-center py-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8">テスト問題数</h2>
+            <div id="test-choices" class="flex flex-wrap justify-center gap-4 mb-12"></div>
+            <button id="back-to-learning-btn" class="text-slate-500 hover:text-slate-800 font-medium">戻る</button>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz-section" class="card hidden">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b">
+                 <h2 class="text-xl font-bold">テスト中 <span id="quiz-progress" class="text-sm bg-brand-100 text-brand-700 px-2 py-1 rounded"></span></h2>
+                 <button id="abort-test-btn" class="text-sm text-red-500">中断</button>
+            </div>
+            <div class="mb-8 text-center">
+                <p id="quiz-question" class="text-3xl sm:text-4xl font-bold text-slate-800 mb-8"></p>
+                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left"></div>
+            </div>
+            <div id="feedback" class="text-center font-bold my-4 min-h-[40px] text-lg"></div>
+            <div class="text-center h-14">
+                 <button id="next-question-btn" class="hidden btn btn-primary px-8">次へ</button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="card hidden text-center py-12">
+            <div class="mb-6"><span class="text-5xl font-bold text-brand-600" id="score-percentage"></span></div>
+            <p id="score-text" class="text-xl text-slate-600 mb-8"></p>
+            <div id="incorrect-answers-container" class="text-left bg-red-50 border border-red-100 rounded-xl p-6 mb-8 hidden">
+                <h3 class="text-lg font-bold text-red-800 mb-4">復習リスト</h3>
+                <ul id="incorrect-answers-list" class="space-y-2"></ul>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button id="restart-btn" class="btn btn-primary">もう一度</button>
+                <button id="back-to-home-btn" class="btn btn-secondary">ホーム</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- PDF Modal -->
+    <div id="pdf-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+            <div class="bg-slate-50 px-6 py-4 border-b flex justify-between items-center">
+                <h3 class="text-lg font-bold">PDF作成メニュー</h3>
+                <button id="close-modal-icon" class="text-slate-400"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-6 grid grid-cols-1 gap-3">
+                <button id="download-list-btn" class="p-3 border rounded-lg hover:bg-brand-50 text-left font-bold text-slate-700">1. 重要語句リスト</button>
+                <button id="download-en-quiz-btn" class="p-3 border rounded-lg hover:bg-brand-50 text-left font-bold text-slate-700">2. 英単語テスト</button>
+                <button id="download-ja-quiz-btn" class="p-3 border rounded-lg hover:bg-brand-50 text-left font-bold text-slate-700">3. 和訳テスト</button>
+                <button id="download-mixed-quiz-btn" class="p-3 border rounded-lg hover:bg-brand-50 text-left font-bold text-slate-700">4. 混合実戦テスト</button>
+                <button id="download-sentence-quiz-btn" class="p-3 border rounded-lg hover:bg-brand-50 text-left font-bold text-slate-700">5. 例文穴埋めテスト</button>
+                <button id="download-sentence-mixed-quiz-btn" class="p-3 border rounded-lg hover:bg-brand-50 text-left font-bold text-slate-700">6. 長文記述・和訳テスト</button>
+            </div>
+            <div class="bg-slate-50 px-6 py-3 border-t text-right">
+                <button id="close-modal-btn" class="text-sm font-medium text-slate-500">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal for Alerts -->
+    <div id="alert-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl p-6">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">確認</h3>
+            <p id="alert-message" class="text-slate-600 mb-6"></p>
+            <div class="text-right">
+                <button id="alert-close-btn" class="btn btn-primary px-6 py-2">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 常数設定
+        const APP_TITLE = "2026年度 英語（リーディング）重要語句復習アプリ（共通テスト模試・完全版）";
+
+        // --- COMPLETE READING VOCABULARY DATA (117 WORDS) ---
+        const vocabularyData = [
+            {"english": "tip", "japanese": "ヒント、助言", "sentence": "I found a useful tip about community gardening in the blog.", "sentence_ja": "ブログでコミュニティー・ガーデンに関する役立つヒントを見つけました。"},
+            {"english": "What if?", "japanese": "〜したらどうなるだろうか？", "sentence": "What if there is no community garden nearby?", "sentence_ja": "もし近くにコミュニティー・ガーデンがなかったらどうなるだろうか？"},
+            {"english": "fairly", "japanese": "公正に、公平に", "sentence": "We need at least ten members to share the work fairly.", "sentence_ja": "作業を公平に分担するためには、少なくとも10人のメンバーが必要です。"},
+            {"english": "crop", "japanese": "作物、収穫物", "sentence": "These crops are big and complicated to grow.", "sentence_ja": "これらの作物は大きくて、育てるのが複雑です。"},
+            {"english": "complicated", "japanese": "複雑な", "sentence": "The rules of this game are too complicated for children.", "sentence_ja": "このゲームのルールは子供たちには複雑すぎます。"},
+            {"english": "shovel", "japanese": "シャベル、スコップ", "sentence": "We should put a building with shovels in the center of the garden.", "sentence_ja": "庭の中央に、シャベルを備えた建物を置くべきです。"},
+            {"english": "watering can", "japanese": "じょうろ", "sentence": "Don't forget to return the watering can to the shed.", "sentence_ja": "じょうろを物置に戻すのを忘れないでください。"},
+            {"english": "novel", "japanese": "(長編)小説", "sentence": "The teacher asked us to write an essay about the novel Frankenstein.", "sentence_ja": "先生は私たちに小説『フランケンシュタイン』についてのレポートを書くよう求めました。"},
+            {"english": "scholar", "japanese": "(特に人文系の)学者", "sentence": "Three scholars discussed what Frankenstein means today.", "sentence_ja": "3人の学者が、今日においてフランケンシュタインが何を意味するのかを討論しました。"},
+            {"english": "conference", "japanese": "会議", "sentence": "A wonderful conference about Mary Shelley was held at my university.", "sentence_ja": "私の大学でメアリー・シェリーに関する素晴らしい会議が開催されました。"},
+            {"english": "memorable", "japanese": "記憶に残る", "sentence": "The characters of the monster and the scientist are memorable.", "sentence_ja": "怪物と科学者というキャラクターは記憶に残るものです。"},
+            {"english": "inspire", "japanese": "〜(の着想)をもたらす", "sentence": "The scientist created a new life form inspired by Frankenstein.", "sentence_ja": "その科学者は『フランケンシュタイン』に着想を得て、新たな生命体を創造しました。"},
+            {"english": "quality", "japanese": "資質、性格", "sentence": "The monster in the story often has gentle, human qualities.", "sentence_ja": "物語の中の怪物は、しばしば優しく、人間的な資質を持っています。"},
+            {"english": "puppet", "japanese": "操り人形", "sentence": "Tomorrow, the puppet club will perform a play set in 2050.", "sentence_ja": "明日、人形劇クラブが2050年を舞台にした劇を上演します。"},
+            {"english": "coral reef", "japanese": "サンゴ礁", "sentence": "Coral reefs are extremely important for the marine environment.", "sentence_ja": "サンゴ礁は海洋環境にとって極めて重要です。"},
+            {"english": "extremely", "japanese": "極度に", "sentence": "Coral reefs are extremely sensitive to water temperature changes.", "sentence_ja": "サンゴ礁は水温の変化に極度に敏感です。"},
+            {"english": "protection", "japanese": "保護、援助", "sentence": "Reefs provide food and protection for about 25% of marine life.", "sentence_ja": "サンゴ礁は海洋生物の約25%に食料と保護を提供しています。"},
+            {"english": "biologist", "japanese": "生物学者", "sentence": "Biologists say that many species depend on coral reefs.", "sentence_ja": "生物学者たちは、多くの種がサンゴ礁に依存していると言っています。"},
+            {"english": "protect", "japanese": "〜を保護する", "sentence": "We must protect the ocean from severe pollution.", "sentence_ja": "私たちは深刻な汚染から海を保護しなければなりません。"},
+            {"english": "responsibility", "japanese": "責任", "sentence": "It is our responsibility to save the coral reefs.", "sentence_ja": "サンゴ礁を救うことは私たちの責任です。"},
+            {"english": "make up one's mind", "japanese": "決心する", "sentence": "I made up my mind to volunteer for the scientific research team.", "sentence_ja": "私は科学研究チームでボランティア活動をすることを決意しました。"},
+            {"english": "temperature", "japanese": "温度", "sentence": "We measured the water temperature when we arrived at the reef.", "sentence_ja": "私たちはサンゴ礁に到着したときに海水温を測定しました。"},
+            {"english": "sensitive", "japanese": "敏感に反応する", "sentence": "Coral is very sensitive to heat, so a small rise can be harmful.", "sentence_ja": "サンゴは熱にとても敏感なので、わずかな温度上昇でも有害になり得ます。"},
+            {"english": "deadly", "japanese": "致命的な", "sentence": "A 15% temperature rise was deadly for several coral species.", "sentence_ja": "15%の温度上昇は、いくつかのサンゴの種にとって致命的でした。"},
+            {"english": "facility", "japanese": "施設、設備", "sentence": "We brought the healthy coral back to a controlled facility.", "sentence_ja": "私たちは健康なサンゴを管理された施設に持ち込みました。"},
+            {"english": "threat", "japanese": "脅威", "sentence": "This facility protects young corals from human and natural threats.", "sentence_ja": "この施設は若いサンゴを人間や自然の脅威から守ります。"},
+            {"english": "heat-resistant", "japanese": "耐熱性の", "sentence": "Scientists are trying to grow more heat-resistant corals.", "sentence_ja": "科学者たちはより耐熱性のあるサンゴを育てようとしています。"},
+            {"english": "any longer", "japanese": "もはや〜ない", "sentence": "The Earth cannot afford to lose any more coral reefs any longer.", "sentence_ja": "地球はもはやこれ以上サンゴ礁を失うわけにはいきません。"},
+            {"english": "significantly", "japanese": "著しく、かなり", "sentence": "Delaying the school start time would significantly improve our lives.", "sentence_ja": "学校の開始時間を遅らせることは、私たちの生活を著しく改善するでしょう。"},
+            {"english": "burden", "japanese": "重荷、負担", "sentence": "We should consider the heavy burden on parents who work.", "sentence_ja": "働く親たちの重い負担について考えるべきです。"},
+            {"english": "as a result", "japanese": "その結果", "sentence": "As a result, many parents have to find a place to wait.", "sentence_ja": "その結果、多くの親が待機場所を探さなければなりません。"},
+            {"english": "in conclusion", "japanese": "結論として", "sentence": "In conclusion, starting school later benefits both students and parents.", "sentence_ja": "結論として、始業時間を遅らせることは生徒と親の両方に恩恵をもたらします。"},
+            {"english": "explore", "japanese": "〜を探求する", "sentence": "We need to explore every possible method to help our environment.", "sentence_ja": "私たちは環境を助けるために、あらゆる可能な方法を探求する必要があります。"},
+            {"english": "participant", "japanese": "参加者", "sentence": "After discussing with some participants, I wrote this email.", "sentence_ja": "何人かの参加者と話し合ったあと、私はこのメールを書きました。"},
+            {"english": "promote", "japanese": "〜の販売を促進する/宣伝する", "sentence": "I am sure you have great ideas to promote the festival.", "sentence_ja": "あなたならフェスティバルを宣伝する素晴らしいアイデアをお持ちだと確信しています。"},
+            {"english": "playwright", "japanese": "劇作家、脚本家", "sentence": "A group of three local playwrights wants to perform short plays.", "sentence_ja": "地元の3人の劇作家グループが、短い演劇を上演したいと考えています。"},
+            {"english": "slot", "japanese": "(番組表などの)時間枠", "sentence": "Which time slot would be best for the local writers?", "sentence_ja": "地元の作家たちにとってどの時間枠が最適でしょうか？"},
+            {"english": "booth", "japanese": "小さく仕切られた空間、ブース", "sentence": "We need to decide where to place the food and art booths.", "sentence_ja": "私たちは食べ物やアートのブースをどこに配置するか決める必要があります。"},
+            {"english": "resolve", "japanese": "〜を解決する", "sentence": "Once these questions are resolved, I will send the schedule to the performers.", "sentence_ja": "これらの質問が解決したら、出演者たちにスケジュールを送ります。"},
+            {"english": "by the way", "japanese": "ところで", "sentence": "By the way, the band wants to play for two hours.", "sentence_ja": "ところで、そのバンドは2時間演奏したいそうです。"},
+            {"english": "advertising", "japanese": "広告", "sentence": "I would appreciate your advice on advertising and promotions.", "sentence_ja": "広告やプロモーションについての助言をいただけたら嬉しいです。"},
+            {"english": "flyer", "japanese": "ちらし、ビラ", "sentence": "I have already designed the flyers and just need to print them.", "sentence_ja": "私はすでにチラシをデザインし、あとは印刷するだけです。"},
+            {"english": "confirm", "japanese": "〜を確認する", "sentence": "The dance group confirmed that they can come to the festival.", "sentence_ja": "そのダンスグループはフェスティバルに来られることを確認（確約）しました。"},
+            {"english": "opposite", "japanese": "反対側の、向き合った", "sentence": "Let's place the two stages on opposite sides of the park.", "sentence_ja": "2つのステージを公園の向かい合う両サイドに配置しましょう。"},
+            {"english": "craftspeople", "japanese": "工芸家", "sentence": "Booths for local artists and craftspeople should be away from the river.", "sentence_ja": "地元の芸術家や工芸家のブースは川から離れた場所に設置すべきです。"},
+            {"english": "work", "japanese": "うまくいく", "sentence": "Mixing the booths together did not work well last year.", "sentence_ja": "昨年ブースを混ぜ合わせたのは、あまりうまくいきませんでした。"},
+            {"english": "permission", "japanese": "許可、同意", "sentence": "We need official permission from the city to finish the event later.", "sentence_ja": "イベントを遅く終了させるためには、市からの公式な許可が必要です。"},
+            {"english": "approve", "japanese": "認める", "sentence": "If the city approves our plan, everyone can enjoy more music.", "sentence_ja": "市が私たちの計画を認めれば、誰もがもっと音楽を楽しめます。"},
+            {"english": "post", "japanese": "〜を貼る、掲示する", "sentence": "I might ask for your help to post these flyers next week.", "sentence_ja": "来週、これらのチラシを掲示するのを手伝ってもらうかもしれません。"},
+            {"english": "turnout", "japanese": "出席者、人出", "sentence": "There is always a great turnout at this annual festival.", "sentence_ja": "この年次フェスティバルにはいつも素晴らしい人出があります。"},
+            {"english": "best", "japanese": "(手紙などで)よろしくというあいさつ", "sentence": "I closed my reply with 'Best' and signed my name.", "sentence_ja": "私は返信の最後に「よろしく」と書き、自分の名前を署名しました。"},
+            {"english": "assignment", "japanese": "課題", "sentence": "The first assignment in writing class was to write a personal narrative.", "sentence_ja": "ライティングの授業の最初の課題は、個人の物語を書くことでした。"},
+            {"english": "narrative", "japanese": "物語、話", "sentence": "Hana wrote an interesting personal narrative about fashion.", "sentence_ja": "ハナはファッションに関する興味深い個人の物語を書きました。"},
+            {"english": "feedback", "japanese": "意見、感想", "sentence": "She asked me to read her story and give some feedback.", "sentence_ja": "彼女は私にストーリーを読んで感想を聞かせてほしいと頼みました。"},
+            {"english": "not just (but)...", "japanese": "〜ばかりでなく･･･も", "sentence": "Fashion is not just about choosing nice jackets, but how we see the world.", "sentence_ja": "ファッションとは単に素敵なジャケットを選ぶことばかりでなく、世界をどのように見るかということでもあります。"},
+            {"english": "hang out", "japanese": "ぶらぶらして時を過ごす", "sentence": "My sister dressed up when she went out to hang out with friends.", "sentence_ja": "姉は友達とぶらぶら過ごすために出かけるときにおしゃれをしました。"},
+            {"english": "layer", "japanese": "層、重ね", "sentence": "She used to wear several layers of clothing of different fabrics.", "sentence_ja": "彼女はかつて、異なる布地の服を何枚も重ね着していました。"},
+            {"english": "fabric", "japanese": "布地、織物", "sentence": "She experimented with different fabrics to make unique dresses.", "sentence_ja": "彼女はユニークなドレスを作るために、様々な布地を試しました。"},
+            {"english": "outfit", "japanese": "衣装一式", "sentence": "I searched her closet and found a simpler outfit for her to wear.", "sentence_ja": "私は彼女のクローゼットを探して、彼女が着るためのもっとシンプルな衣装一式を見つけました。"},
+            {"english": "district", "japanese": "地域、街", "sentence": "I took her to the vintage shops in the downtown fashion district.", "sentence_ja": "私は彼女を繁華街のファッション街にあるヴィンテージショップに連れていきました。"},
+            {"english": "compliment O on", "japanese": "の〜をほめる", "sentence": "Her friends complimented her on her excellent fashion choices.", "sentence_ja": "彼女の友達は、彼女の素晴らしいファッションの選択をほめました。"},
+            {"english": "routine", "japanese": "決まってすること、ルーチン", "sentence": "Making mood boards for my sister soon became my daily routine.", "sentence_ja": "姉のためにムードボードを作ることが、すぐに私の毎日のルーチンになりました。"},
+            {"english": "come up with~", "japanese": "〜を思いつく", "sentence": "I spent hours trying to come up with new styles for her.", "sentence_ja": "私は彼女のために新しいスタイルを思いつこうとして何時間も過ごしました。"},
+            {"english": "material", "japanese": "生地、服地、素材", "sentence": "The designer used interesting materials like wooden beads and feathers.", "sentence_ja": "そのデザイナーは、木製のビーズや羽根などの興味深い素材を使いました。"},
+            {"english": "feather", "japanese": "羽根、羽毛", "sentence": "The hat was decorated with beautiful bird feathers.", "sentence_ja": "その帽子は美しい鳥の羽根で飾られていました。"},
+            {"english": "convince O to do", "japanese": "を説得して〜させる", "sentence": "I convinced my parents to buy me a sewing machine for my birthday.", "sentence_ja": "私は誕生日にミシンを買ってくれるよう両親を説得しました。"},
+            {"english": "sewing machine", "japanese": "ミシン", "sentence": "She learned how to make actual skirts using her new sewing machine.", "sentence_ja": "彼女は新しいミシンを使って、実際のスカートを作る方法を学びました。"},
+            {"english": "bold", "japanese": "大胆な", "sentence": "I loved the bold shapes and textures of the fabrics.", "sentence_ja": "私は布地の大胆な形や手触りが大好きでした。"},
+            {"english": "texture", "japanese": "手触り", "sentence": "The rough texture of the wool made the jacket look very unique.", "sentence_ja": "ウールのざらざらした手触りが、ジャケットをとてもユニークに見せました。"},
+            {"english": "era", "japanese": "時代", "sentence": "She became deeply interested in the clothing of past eras.", "sentence_ja": "彼女は過去の時代の衣服に深く興味を持つようになりました。"},
+            {"english": "polished", "japanese": "上品な", "sentence": "Her designs became more polished and elegant over time.", "sentence_ja": "彼女のデザインは時間が経つにつれて、より上品でエレガントになりました。"},
+            {"english": "distinctive", "japanese": "独特の", "sentence": "The artist is known for her highly distinctive style of painting.", "sentence_ja": "その芸術家は、非常に独特な絵画のスタイルで知られています。"},
+            {"english": "fascinating", "japanese": "魅了する、すばらしい", "sentence": "It was fascinating to read about how her interest developed.", "sentence_ja": "彼女の興味がどのように発展したかを読むのは素晴らしかったです。"},
+            {"english": "specific", "japanese": "明確な、具体的な", "sentence": "Your teacher might want to hear more details about specific clothes.", "sentence_ja": "先生は、具体的な衣服についての詳細をもっと聞きたいかもしれません。"},
+            {"english": "pursue", "japanese": "〜を追求する", "sentence": "She decided to pursue her passion for fashion design in college.", "sentence_ja": "彼女は大学でファッションデザインへの情熱を追求することに決めました。"},
+            {"english": "detail", "japanese": "詳細", "sentence": "Please describe the process of making the shirt in greater detail.", "sentence_ja": "そのシャツを作るプロセスを、より詳細に説明してください。"},
+            {"english": "behaviour", "japanese": "行動、習性、生態", "sentence": "We are learning about animal behaviour and communication in science class.", "sentence_ja": "私たちは理科の授業で、動物の生態やコミュニケーションについて学んでいます。"},
+            {"english": "bat", "japanese": "コウモリ", "sentence": "Bats are flying mammals that are active mostly at night.", "sentence_ja": "コウモリは、主に夜間に活動する空を飛ぶ哺乳類です。"},
+            {"english": "cave", "japanese": "洞窟", "sentence": "Thousands of bats live together in dark caves.", "sentence_ja": "何千匹ものコウモリが、暗い洞窟の中で一緒に暮らしています。"},
+            {"english": "abandoned", "japanese": "捨てられた/廃墟となった", "sentence": "Some species of bats prefer to roost in abandoned buildings.", "sentence_ja": "一部のコウモリの種は、廃墟となった建物にねぐらを作るのを好みます。"},
+            {"english": "echolocation", "japanese": "反響定位", "sentence": "Many bats use echolocation to navigate and catch insects.", "sentence_ja": "多くのコウモリは、暗闇を飛んだり昆虫を捕まえたりするために反響定位を利用します。"},
+            {"english": "high-pitched", "japanese": "かん高い", "sentence": "The bat emits high-pitched sounds that bounce off nearby objects.", "sentence_ja": "コウモリは、近くの物体に反射するかん高い音を発します。"},
+            {"english": "surroundings", "japanese": "周囲の状況/環境", "sentence": "By listening to the echoes, bats create a map of their surroundings.", "sentence_ja": "エコーを聴くことによって、コウモリは周囲の状況の地図を作り出します。"},
+            {"english": "identify", "japanese": "〜を特定する", "sentence": "We can often identify the bat species by their unique sounds.", "sentence_ja": "私たちは、独特の音によってしばしばコウモリの種を特定できます。"},
+            {"english": "constantly", "japanese": "絶えず", "sentence": "Bats are constantly communicating with each other using squeaks.", "sentence_ja": "コウモリは鳴き声を使って、絶えず互いにコミュニケーションをとっています。"},
+            {"english": "squeak", "japanese": "チューチュー、キーキーという音", "sentence": "To humans, bat calls often sound like a series of high squeaks.", "sentence_ja": "人間にとって、コウモリの鳴き声はしばしば高音のキーキーという音の連続のように聞こえます。"},
+            {"english": "conflict", "japanese": "対立/衝突", "sentence": "The study showed how bats resolve conflicts when living close together.", "sentence_ja": "その研究は、コウモリが密集して暮らす際の衝突をどのように解決するかを示しました。"},
+            {"english": "observe", "japanese": "〜を観察する", "sentence": "Scientists observed a group of twenty-two bats for seventy-five days.", "sentence_ja": "科学者たちは22匹のコウモリの群れを75日間観察しました。"},
+            {"english": "capture", "japanese": "〜をとらえる/記録する", "sentence": "They captured all the events using audio and video equipment.", "sentence_ja": "彼らは音響と映像の機器を用いて、すべての出来事を記録しました。"},
+            {"english": "match with...", "japanese": "〜を･･･と組み合わせる、一致させる", "sentence": "They matched the sounds with the behaviours recorded on video.", "sentence_ja": "彼らはその音をビデオに記録された行動と照合しました。"},
+            {"english": "turn out", "japanese": "〜であることがわかる", "sentence": "It turned out that almost all of the recorded calls were arguments.", "sentence_ja": "記録された鳴き声のほとんどすべてが、口論であることがわかりました。"},
+            {"english": "further", "japanese": "さらに言えば/さらなる", "sentence": "Scientists hope to do further research to understand bat language better.", "sentence_ja": "科学者たちは、コウモリの言語をよりよく理解するために、さらなる研究を望んでいます。"},
+            {"english": "mating", "japanese": "交尾", "sentence": "Many bat arguments are about food, roosting, or mating.", "sentence_ja": "多くのコウモリの口論は、食べ物、ねぐら、あるいは交尾に関するものです。"},
+            {"english": "reflect", "japanese": "〜を反映する", "sentence": "These distinct calls may reflect social differences within the colony.", "sentence_ja": "これらの独特な鳴き声は、コロニー内の社会的差異を反映している可能性があります。"},
+            {"english": "remain", "japanese": "(ある場所に)とどまる", "sentence": "The study predicted whether a bat would remain in the same space.", "sentence_ja": "その研究は、コウモリが同じ空間にとどまるかどうかを予測しました。"},
+            {"english": "reveal", "japanese": "〜を明らかにする", "sentence": "Other studies have revealed interesting facts about bat language learning.", "sentence_ja": "他の研究でも、コウモリの言語学習に関する興味深い事実が明らかにされています。"},
+            {"english": "nonsense", "japanese": "無意味な言葉", "sentence": "Pups often repeat nonsense sounds when learning to vocalize.", "sentence_ja": "幼体は、発声を学ぶときにしばしば無意味な音を繰り返します。"},
+            {"english": "imitate", "japanese": "〜をまねる", "sentence": "The young bats imitate their mothers to learn complex language.", "sentence_ja": "若いコウモリは、複雑な言語を学ぶために母親のまねをします。"},
+            {"english": "babble", "japanese": "喃語を発する、意味のないことを言う", "sentence": "Just like human babies, baby bats babble before they can produce real calls.", "sentence_ja": "人間の赤ちゃんと同様に、コウモリの赤ちゃんも本当の鳴き声が出せるようになる前に喃語を発します。"},
+            {"english": "beyond", "japanese": "〜のほかに/を越えて", "sentence": "Beyond providing interesting facts, these studies show similarities with humans.", "sentence_ja": "興味深い事実を提供するほかに、これらの研究は人間との類似点を示しています。"},
+            {"english": "carbon capture", "japanese": "二酸化炭素回収", "sentence": "Carbon capture technology can remove CO2 directly from the atmosphere.", "sentence_ja": "二酸化炭素回収技術は、大気中から直接CO2を除去することができます。"},
+            {"english": "geoengineering", "japanese": "ジオエンジニアリング、気候工学", "sentence": "Some people think geoengineering projects can cool the Earth's temperature.", "sentence_ja": "ジオエンジニアリングのプロジェクトが地球の気温を下げることができると考える人もいます。"},
+            {"english": "reflective", "japanese": "反射する", "sentence": "We could spray tiny reflective particles into the clouds.", "sentence_ja": "雲の中に微小な反射粒子を散布することもできるでしょう。"},
+            {"english": "particle", "japanese": "微粒子", "sentence": "These particles act like tiny mirrors to reflect sunlight.", "sentence_ja": "これらの粒子は、太陽光を反射する小さな鏡のように機能します。"},
+            {"english": "emission", "japanese": "放出(量)、排出", "sentence": "We must find ways to reduce greenhouse gas emissions.", "sentence_ja": "私たちは温室効果ガスの排出量を削減する方法を見つけなければなりません。"},
+            {"english": "sustainable", "japanese": "持続可能な", "sentence": "We should focus on solar power and sustainable farming.", "sentence_ja": "私たちは太陽光発電や持続可能な農法に焦点を当てるべきです。"},
+            {"english": "promising", "japanese": "前途有望な、期待できる", "sentence": "There are promising advances in carbon capture technology.", "sentence_ja": "二酸化炭素回収技術には、期待できる進歩があります。"},
+            {"english": "advance", "japanese": "進歩、発達", "sentence": "Scientific advances are necessary to fight climate change.", "sentence_ja": "気候変動と戦うためには科学の進歩が必要です。"},
+            {"english": "the atmosphere", "japanese": "大気", "sentence": "Tons of carbon are released into the atmosphere every year.", "sentence_ja": "毎年、何トンもの炭素が大気中に放出されています。"},
+            {"english": "bury", "japanese": "〜を埋める", "sentence": "Researchers think we can bury carbon in bricks and materials.", "sentence_ja": "研究者たちは、レンガや資材の中に炭素を埋め込む（封じ込める）ことができると考えています。"},
+            {"english": "funding", "japanese": "資金提供", "sentence": "Governments should increase funding for these promising technologies.", "sentence_ja": "政府はこれらの有望な技術への資金提供を増やすべきです。"},
+            {"english": "nervous", "japanese": "不安で", "sentence": "I feel a little nervous about geoengineering experiments in the real world.", "sentence_ja": "現実世界でのジオエンジニアリングの実験には、少し不安を感じます。"},
+            {"english": "laboratory", "japanese": "実験室", "sentence": "These experiments worked well in the laboratory but failed outside.", "sentence_ja": "これらの実験は実験室内ではうまくいきましたが、屋外では失敗しました。"},
+            {"english": "quantity", "japanese": "量", "sentence": "It is difficult to remove huge quantities of CO2 from the air.", "sentence_ja": "大気中から膨大な量のCO2を除去することは困難です。"},
+            {"english": "methane", "japanese": "メタン", "sentence": "Methane is another powerful greenhouse gas that we must reduce.", "sentence_ja": "メタンは、私たちが削減しなければならないもう一つの強力な温室効果ガスです。"},
+            {"english": "by contrast", "japanese": "対照的に", "sentence": "By contrast, simple actions like riding a bus are proven to work.", "sentence_ja": "対照的に、バスに乗るといったシンプルな行動は効果があることが証明されています。"},
+            {"english": "prevent O from doing", "japanese": "が〜するのを妨げる", "sentence": "These technologies might prevent the temperature from rising further.", "sentence_ja": "これらの技術は、気温がさらに上昇するのを防ぐかもしれません。"},
+            {"english": "convenience", "japanese": "衣食住の便/便利さ", "sentence": "People are used to the convenience of using air conditioners.", "sentence_ja": "人々はエアコンを使用するという便利さに慣れています。"},
+            {"english": "disrupt", "japanese": "〜を混乱させる", "sentence": "Large environmental changes could disrupt farming in many countries.", "sentence_ja": "大規模な環境変化は、多くの国の農業を混乱させる可能性があります。"},
+            {"english": "interfere with~", "japanese": "〜に支障をきたす", "sentence": "Reflecting sunlight might interfere with natural ocean processes.", "sentence_ja": "太陽光を反射することは、自然な海洋のプロセスに支障をきたすかもしれません。"},
+            {"english": "chemical", "japanese": "化学物質", "sentence": "Spraying chemicals into the atmosphere has unknown risks.", "sentence_ja": "大気中に化学物質を散布することには、未知のリスクがあります。"},
+            {"english": "represent", "japanese": "〜に相当する、あたる", "sentence": "The captured carbon represents only a tiny fraction of total emissions.", "sentence_ja": "回収された炭素は、総排出量の極めてわずかな部分にしか相当しません。"},
+            {"english": "as with~", "japanese": "〜の場合と同様に", "sentence": "As with plastic, it is better to eliminate the carbon at the source.", "sentence_ja": "プラスチックの場合と同様に、発生源で炭素を排除する方が良いです。"},
+            {"english": "eliminate", "japanese": "〜を除く/排除する", "sentence": "We should focus on eliminating carbon emissions rather than capturing them.", "sentence_ja": "炭素を回収するよりも、炭素排出そのものを排除することに焦点を当てるべきです。"}
+        ];
+
+        // --- APP STATE ---
+        let selectedWords = [];
+        let currentWordIndex = 0;
+        let learningMode = 'word';
+        let quizQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let incorrectAnswers = [];
+        let voices = [];
+        let recognition;
+        let mediaRecorder;
+        let audioChunks = [];
+        let recordedAudioURL = null;
+
+        const els = {
+            setupSection: document.getElementById('setup-section'),
+            learningSection: document.getElementById('learning-section'),
+            testOptionsSection: document.getElementById('test-options-section'),
+            quizSection: document.getElementById('quiz-section'),
+            resultsSection: document.getElementById('results-section'),
+            wordList: document.getElementById('word-list'),
+            flashcardContainer: document.getElementById('flashcard-container'),
+            englishText: document.getElementById('english-text'),
+            japaneseWrapper: document.getElementById('japanese-wrapper'),
+            japaneseText: document.getElementById('japanese-text'),
+            progressIndicator: document.getElementById('progress-indicator'),
+            illustrationArea: document.getElementById('illustration-area'),
+            pronunciationFeedback: document.getElementById('pronunciation-feedback-container'),
+            micIcon: document.getElementById('mic-icon'),
+            recordingPlayer: document.getElementById('recording-player')
+        };
+
+        // --- ENHANCED HIGH-LIGHTING REGEX GENERATOR ---
+        function getHighlightRegex(english, sentence) {
+            // 一般的に英語の文章に無数に登場してハイライトを阻害するストップワード
+            const stopWords = new Set(['the', 'a', 'an', 'and', 'but', 'or', 'to', 'do', 'doing', 'on', 'with', 'by', 'of', 'at', 'for', 'o', 'one\'s', 'is', 'are', 'was', 'were', 'be', 'been', 'in', 'out', 'up', 'down', 'O', 'O\'s', 'O', 'O’s']);
+            
+            // 例文内で動詞が不規則変化（過去形、過去分詞形）している場合の自動補正マップ
+            const verbIrregulars = { 
+                'make': ['made'], 'find': ['found'], 'see': ['saw', 'seen'], 
+                'take': ['took', 'taken'], 'grow': ['grew', 'grown'], 
+                'choose': ['chose', 'chosen'], 'cut': ['cut'], 
+                'write': ['wrote', 'written'], 'go': ['went', 'gone'], 
+                'speak': ['spoke', 'spoken'], 'wear': ['wore', 'worn'], 
+                'bring': ['brought'], 'run': ['ran', 'run'], 'know': ['knew', 'known'],
+                'spend': ['spent'], 'feel': ['felt'], 'keep': ['kept']
+            };
+
+            // カッコや特殊記号、波線、ピリオド等を除去して単語配列にする
+            let words = english
+                .replace(/[\?\(\)\.\!~,]/g, ' ')
+                .split(/[\/\s]+/)
+                .map(w => w.trim())
+                .filter(w => w.length > 0);
+
+            // ストップワードと代名詞プレースホルダー（O）をキーワードから除外
+            let keywords = words.filter(w => !stopWords.has(w.toLowerCase()) && w.toLowerCase() !== 'o');
+
+            // もし全ての言葉がストップワードだった場合は元の語句をフォールバックとして採用
+            if (keywords.length === 0) {
+                keywords = words;
+            }
+
+            // 各実質的なキーワードについて、バリエーションを含んだ正規表現パターン群を作成
+            const patterns = keywords.map(kw => {
+                const lowerKw = kw.toLowerCase();
+                let forms = [lowerKw];
+                
+                // 過去形、過去分詞形を対応に追加
+                if (verbIrregulars[lowerKw]) {
+                    forms = forms.concat(verbIrregulars[lowerKw]);
+                }
+
+                // 特殊文字のメタエスケープ
+                const escapedForms = forms.map(f => f.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'));
+                
+                // 一般的な接尾辞（複数形s/es、過去形ed/d、現在分詞ing、比較級er/estなど）に対応する単語境界付きパターン
+                return `\\b(?:${escapedForms.join('|')})(?:s|ed|ing|d|es|er|est|e)?\\b`;
+            });
+
+            if (patterns.length === 0) return null;
+
+            // キーワードのいずれかにマッチする正規表現（大文字・小文字不問、全体マッチ）を作成
+            return new RegExp(`(${patterns.join('|')})`, 'gi');
+        }
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWordList();
+            initSpeech();
+            attachListeners();
+            switchSection('setup');
+        });
+
+        // --- CUSTOM MODAL ALERT ---
+        function customAlert(message) {
+            document.getElementById('alert-message').textContent = message;
+            document.getElementById('alert-modal').classList.remove('hidden');
+        }
+        document.getElementById('alert-close-btn').onclick = () => {
+            document.getElementById('alert-modal').classList.add('hidden');
+        };
+
+        function renderWordList() {
+            els.wordList.innerHTML = '';
+            vocabularyData.forEach((word, index) => {
+                const div = document.createElement('div');
+                div.className = 'relative flex items-start p-3 bg-white border border-slate-200 rounded-lg hover:border-brand-300 transition-colors cursor-pointer group';
+                div.innerHTML = `
+                    <div class="flex items-center h-5">
+                        <input type="checkbox" class="word-checkbox" data-index="${index}">
+                    </div>
+                    <div class="ml-3 text-sm">
+                        <label class="font-bold text-slate-800 block cursor-pointer group-hover:text-brand-600">${word.english}</label>
+                        <p class="text-slate-500 text-xs mt-1 cursor-pointer">${word.japanese}</p>
+                    </div>
+                `;
+                div.onclick = (e) => {
+                    if (e.target.type !== 'checkbox') {
+                        const cb = div.querySelector('input');
+                        cb.checked = !cb.checked;
+                    }
+                };
+                els.wordList.appendChild(div);
+            });
+        }
+
+        function switchSection(name) {
+            ['setupSection', 'learningSection', 'testOptionsSection', 'quizSection', 'resultsSection'].forEach(k => {
+                if(els[k]) {
+                    els[k].classList.add('hidden');
+                    els[k].classList.remove('animate-fade-in');
+                }
+            });
+            const target = els[name + 'Section'];
+            if(target) {
+                target.classList.remove('hidden');
+                requestAnimationFrame(() => target.classList.add('animate-fade-in'));
+            }
+        }
+
+        function updateCard() {
+            const word = selectedWords[currentWordIndex];
+            const mode = document.querySelector('input[name="mode"]:checked').value;
+            
+            els.japaneseWrapper.classList.remove('opacity-100', 'translate-y-0');
+            els.japaneseWrapper.classList.add('opacity-0', 'translate-y-4');
+            els.pronunciationFeedback.innerHTML = '';
+
+            if (mode === 'sentence' && word.sentence) {
+                els.illustrationArea.classList.remove('hidden');
+                
+                // 強化された動的ハイライトロジックの適用
+                const regex = getHighlightRegex(word.english, word.sentence);
+                if (regex) {
+                    els.englishText.innerHTML = word.sentence.replace(regex, '<span class="text-brand-600 border-b-2 border-brand-200 font-extrabold">$1</span>');
+                } else {
+                    els.englishText.textContent = word.sentence;
+                }
+                
+                els.japaneseText.innerHTML = word.sentence_ja || word.japanese;
+                els.englishText.className = "text-xl sm:text-2xl font-semibold text-slate-800 mb-6 leading-relaxed select-text";
+            } else {
+                els.illustrationArea.classList.add('hidden');
+                els.englishText.textContent = word.english;
+                els.japaneseText.textContent = word.japanese;
+                els.englishText.className = "text-3xl sm:text-4xl font-extrabold text-slate-800 mb-6 leading-tight select-text";
+            }
+
+            els.progressIndicator.textContent = `${currentWordIndex + 1} / ${selectedWords.length}`;
+            
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            prevBtn.disabled = currentWordIndex === 0;
+            nextBtn.disabled = currentWordIndex === selectedWords.length - 1;
+            prevBtn.classList.toggle('opacity-50', prevBtn.disabled);
+            nextBtn.classList.toggle('opacity-50', nextBtn.disabled);
+        }
+
+        function generateQuiz(count) {
+            if (!selectedWords.length) return;
+            const pool = [...selectedWords].sort(() => 0.5 - Math.random()).slice(0, count);
+            quizQuestions = pool.map(w => {
+                const correct = w.japanese;
+                const distractors = vocabularyData
+                    .filter(x => x.japanese !== correct)
+                    .sort(() => 0.5 - Math.random())
+                    .slice(0, 3)
+                    .map(x => x.japanese);
+                return {
+                    q: w.english,
+                    correct,
+                    opts: [correct, ...distractors].sort(() => 0.5 - Math.random())
+                };
+            });
+            score = 0;
+            currentQuestionIndex = 0;
+            incorrectAnswers = [];
+            showQuizQuestion();
+            switchSection('quiz');
+        }
+
+        function showQuizQuestion() {
+            const q = quizQuestions[currentQuestionIndex];
+            if(!q) return;
+            document.getElementById('quiz-question').textContent = q.q;
+            document.getElementById('quiz-progress').textContent = `${currentQuestionIndex + 1}/${quizQuestions.length}`;
+            const optsEl = document.getElementById('quiz-options');
+            optsEl.innerHTML = '';
+            document.getElementById('feedback').innerHTML = '';
+            document.getElementById('next-question-btn').classList.add('hidden');
+
+            q.opts.forEach(opt => {
+                const btn = document.createElement('div');
+                btn.className = 'quiz-option text-lg font-medium';
+                btn.textContent = opt;
+                btn.onclick = () => handleAnswer(btn, opt, q);
+                optsEl.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(btn, ans, q) {
+            if (document.querySelector('.quiz-option.correct')) return;
+            const isCorrect = ans === q.correct;
+            if (isCorrect) {
+                btn.classList.add('correct');
+                document.getElementById('feedback').innerHTML = '<span class="text-green-600"><i class="fas fa-check-circle mr-2"></i>正解!</span>';
+                score++;
+            } else {
+                btn.classList.add('incorrect');
+                [...document.querySelectorAll('.quiz-option')].forEach(el => {
+                    if (el.textContent === q.correct) el.classList.add('correct');
+                });
+                document.getElementById('feedback').innerHTML = `<span class="text-red-500"><i class="fas fa-times-circle mr-2"></i>不正解 (正解: ${q.correct})</span>`;
+                incorrectAnswers.push({q: q.q, a: q.correct});
+            }
+            document.getElementById('next-question-btn').classList.remove('hidden');
+        }
+
+        function initSpeech() {
+            if ('speechSynthesis' in window) {
+                const loadVoices = () => {
+                    voices = window.speechSynthesis.getVoices();
+                };
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+                loadVoices();
+            }
+            window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        }
+
+        function speakText(text) {
+            // HTMLタグと不要記号を除去
+            const clean = text.replace(/<[^>]*>/g, '').split('/')[0].replace(/[^\w\s'?]/g, '').trim();
+            const u = new SpeechSynthesisUtterance(clean);
+            u.lang = 'en-US';
+            u.rate = 0.82; // 少しゆっくりめで理解しやすく
+
+            // 最も高品質なアメリカ英語の声を検出して割り当て
+            const preferredVoices = [
+                'Google US English',
+                'Microsoft David',
+                'Samantha',
+                'en-US'
+            ];
+            
+            let chosenVoice = null;
+            for (let name of preferredVoices) {
+                chosenVoice = voices.find(x => x.name.includes(name) && x.lang.startsWith('en'));
+                if (chosenVoice) break;
+            }
+            if (!chosenVoice) {
+                chosenVoice = voices.find(x => x.lang.startsWith('en'));
+            }
+            
+            if (chosenVoice) u.voice = chosenVoice;
+            window.speechSynthesis.cancel(); // 進行中の発音をリセット
+            window.speechSynthesis.speak(u);
+        }
+
+        // Levenshtein Distance発音類似度スコア
+        const getLevenshteinDist = (s, t) => {
+            const m = s.length, n = t.length;
+            const d = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+            for (let i = 0; i <= m; i++) d[i][0] = i;
+            for (let j = 0; j <= n; j++) d[0][j] = j;
+            for (let j = 1; j <= n; j++) {
+                for (let i = 1; i <= m; i++) {
+                    const cost = s[i - 1] === t[j - 1] ? 0 : 1;
+                    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+                }
+            }
+            return d[m][n];
+        };
+
+        function attachListeners() {
+            document.getElementById('select-all').onclick = () => document.querySelectorAll('.word-checkbox').forEach(c => c.checked = true);
+            document.getElementById('deselect-all').onclick = () => document.querySelectorAll('.word-checkbox').forEach(c => c.checked = false);
+            
+            document.getElementById('start-learning-btn').onclick = () => {
+                const checks = document.querySelectorAll('.word-checkbox:checked');
+                if (!checks.length) return customAlert('学習する単語を1つ以上選択してください');
+                selectedWords = Array.from(checks).map(c => vocabularyData[c.dataset.index]);
+                currentWordIndex = 0;
+                updateCard();
+                switchSection('learning');
+            };
+
+            document.getElementById('quick-test-btn').onclick = () => {
+                const checks = document.querySelectorAll('.word-checkbox:checked');
+                if (!checks.length) return customAlert('テストする単語を1つ以上選択してください');
+                selectedWords = Array.from(checks).map(c => vocabularyData[c.dataset.index]);
+                const div = document.getElementById('test-choices');
+                div.innerHTML = '';
+                [10, 20, 50, selectedWords.length].filter((v, i, a) => a.indexOf(v) === i && v <= selectedWords.length).forEach(n => {
+                    const b = document.createElement('button');
+                    b.className = 'btn btn-primary w-24 h-24 flex flex-col items-center justify-center text-xl shadow-lg';
+                    b.innerHTML = `<span class="font-bold text-3xl">${n}</span><span class="text-xs">問</span>`;
+                    b.onclick = () => generateQuiz(n);
+                    div.appendChild(b);
+                });
+                switchSection('testOptions');
+            };
+
+            els.flashcardContainer.onclick = () => {
+                els.japaneseWrapper.classList.toggle('opacity-0');
+                els.japaneseWrapper.classList.toggle('opacity-100');
+                els.japaneseWrapper.classList.toggle('translate-y-4');
+                els.japaneseWrapper.classList.toggle('translate-y-0');
+            };
+
+            document.getElementById('prev-btn').onclick = () => { if (currentWordIndex > 0) { currentWordIndex--; updateCard(); } };
+            document.getElementById('next-btn').onclick = () => { if (currentWordIndex < selectedWords.length - 1) { currentWordIndex++; updateCard(); } };
+            document.getElementById('speak-btn').onclick = (e) => { e.stopPropagation(); speakText(els.englishText.textContent); };
+            
+            document.getElementById('start-test-btn').onclick = () => {
+                generateQuiz(Math.min(10, selectedWords.length));
+            };
+
+            document.getElementById('record-btn').onclick = async (e) => {
+                e.stopPropagation();
+                if (!window.SpeechRecognition) return customAlert('音声認識に非対応のブラウザです。Chrome等を推奨します。');
+                if (recognition && recognition.started) { recognition.stop(); return; }
+
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+                    mediaRecorder.ondataavailable = ev => audioChunks.push(ev.data);
+                    mediaRecorder.onstop = () => {
+                        const blob = new Blob(audioChunks, { type: 'audio/wav' });
+                        recordedAudioURL = URL.createObjectURL(blob);
+                        els.recordingPlayer.src = recordedAudioURL;
+                        document.getElementById('play-recording-btn').disabled = false;
+                        document.getElementById('play-recording-btn').classList.remove('btn-disabled');
+                        els.micIcon.classList.remove('recording');
+                        els.micIcon.className = 'fas fa-microphone text-2xl';
+                        stream.getTracks().forEach(t => t.stop());
+                    };
+                    mediaRecorder.start();
+
+                    recognition = new SpeechRecognition();
+                    recognition.lang = 'en-US';
+                    recognition.started = true;
+                    els.micIcon.className = 'fas fa-stop text-2xl';
+                    els.micIcon.classList.add('recording');
+                    els.pronunciationFeedback.innerHTML = '<span class="text-brand-500 animate-pulse font-bold"><i class="fas fa-volume-up mr-2"></i>発音してください...</span>';
+
+                    recognition.onresult = (ev) => {
+                        const transcript = ev.results[0][0].transcript.toLowerCase().trim();
+                        const target = els.englishText.textContent.toLowerCase().replace(/<[^>]*>/g, '').split('/')[0].replace(/[^\w\s'?]/g, '').trim();
+                        
+                        const d = getLevenshteinDist(transcript, target);
+                        const maxLen = Math.max(transcript.length, target.length);
+                        const score = Math.max(0, Math.round((1 - d / (maxLen || 1)) * 100));
+                        
+                        // 甘めの判定
+                        let msg = '', color = '';
+                        if (score > 45) { msg = 'Excellent!'; color = 'text-green-600'; }
+                        else if (score > 18) { msg = 'Good job!'; color = 'text-blue-500'; }
+                        else { msg = 'Try again'; color = 'text-red-500'; }
+                        
+                        els.pronunciationFeedback.innerHTML = `
+                            <div class="flex flex-col items-center bg-slate-50 p-3 rounded-xl border border-slate-200 shadow-inner">
+                                <span class="text-xs text-slate-500 font-medium">認識された音声: "${transcript}"</span>
+                                <span class="text-xl font-extrabold ${color} mt-1">${msg} (${score}%)</span>
+                            </div>
+                        `;
+                    };
+                    recognition.onend = () => {
+                        recognition.started = false;
+                        if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop();
+                    };
+                    recognition.start();
+                } catch (err) { customAlert('マイクへのアクセス権限を許可してください'); }
+            };
+
+            document.getElementById('play-recording-btn').onclick = (e) => { e.stopPropagation(); els.recordingPlayer.play(); };
+            document.getElementById('back-to-setup-btn').onclick = () => switchSection('setup');
+            document.getElementById('back-to-home-btn').onclick = () => switchSection('setup');
+            document.getElementById('abort-test-btn').onclick = () => switchSection('setup');
+            document.getElementById('restart-btn').onclick = () => switchSection('setup');
+            document.getElementById('back-to-learning-btn').onclick = () => switchSection('setup');
+
+            document.getElementById('next-question-btn').onclick = () => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizQuestions.length) showQuizQuestion();
+                else {
+                    document.getElementById('score-percentage').textContent = Math.round(score/quizQuestions.length*100)+'%';
+                    document.getElementById('score-text').textContent = `${score} / ${quizQuestions.length} 正解`;
+                    const list = document.getElementById('incorrect-answers-list');
+                    list.innerHTML = '';
+                    incorrectAnswers.forEach(it => {
+                        const li = document.createElement('li');
+                        li.className = "bg-white p-3 rounded border text-sm";
+                        li.innerHTML = `<div class="font-bold">${it.q}</div><div class="text-red-500">正解: ${it.a}</div>`;
+                        list.appendChild(li);
+                    });
+                    document.getElementById('incorrect-answers-container').classList.toggle('hidden', incorrectAnswers.length === 0);
+                    switchSection('results');
+                }
+            };
+
+            document.getElementById('download-pdf-btn').onclick = () => document.getElementById('pdf-modal').classList.remove('hidden');
+            document.getElementById('close-modal-icon').onclick = () => document.getElementById('pdf-modal').classList.add('hidden');
+            document.getElementById('close-modal-btn').onclick = () => document.getElementById('pdf-modal').classList.add('hidden');
+        }
+
+        const pdfActions = [
+            { 
+                id: 'download-list-btn', 
+                title: '重要語句リスト', 
+                content: (ws) => `
+                    <table style="width:100%; border-collapse:collapse; margin-top:20px;">
+                        <thead>
+                            <tr style="background-color:#f1f5f9;">
+                                <th style="border:1px solid #cbd5e1; padding:10px; width:50px; text-align:center;">No.</th>
+                                <th style="border:1px solid #cbd5e1; padding:10px; text-align:left;">英単語・英語表現</th>
+                                <th style="border:1px solid #cbd5e1; padding:10px; text-align:left;">和訳・解説</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${ws.map((w, i) => `
+                                <tr>
+                                    <td style="border:1px solid #cbd5e1; padding:10px; text-align:center;">${i+1}</td>
+                                    <td style="border:1px solid #cbd5e1; padding:10px; font-weight:bold; color:#0369a1;">${w.english}</td>
+                                    <td style="border:1px solid #cbd5e1; padding:10px; color:#334155;">${w.japanese}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>`
+            },
+            { 
+                id: 'download-en-quiz-btn', 
+                title: '英単語テスト', 
+                content: (ws) => `
+                    <h3 style="border-bottom: 2px solid #0369a1; padding-bottom:5px; margin-top:30px; color:#0369a1;">問題</h3>
+                    <div style="margin-top:15px;">
+                        ${ws.map((w, i) => `
+                            <div style="margin-bottom:20px; font-size: 15px;">
+                                <strong style="color:#0f172a;">${i+1}.</strong> ${w.japanese} &nbsp;→&nbsp; <span style="color:#cbd5e1; letter-spacing: 2px;">__________________________________</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="page-break-before:always; height:1px;"></div>
+                    <h3 style="border-bottom: 2px solid #0369a1; padding-bottom:5px; margin-top:30px; color:#0369a1;">解答</h3>
+                    <div style="margin-top:15px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        ${ws.map((w, i) => `
+                            <div style="font-size:14px; padding: 5px; border-bottom: 1px dashed #e2e8f0;">
+                                <strong>${i+1}.</strong> <span style="font-weight:bold; color:#0369a1;">${w.english}</span> (${w.japanese})
+                            </div>
+                        `).join('')}
+                    </div>` 
+            },
+            { 
+                id: 'download-ja-quiz-btn', 
+                title: '和訳テスト', 
+                content: (ws) => `
+                    <h3 style="border-bottom: 2px solid #0369a1; padding-bottom:5px; margin-top:30px; color:#0369a1;">問題</h3>
+                    <div style="margin-top:15px;">
+                        ${ws.map((w, i) => `
+                            <div style="margin-bottom:20px; font-size: 15px;">
+                                <strong style="color:#0f172a;">${i+1}.</strong> ${w.english} &nbsp;→&nbsp; <span style="color:#cbd5e1; letter-spacing: 2px;">__________________________________</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="page-break-before:always; height:1px;"></div>
+                    <h3 style="border-bottom: 2px solid #0369a1; padding-bottom:5px; margin-top:30px; color:#0369a1;">解答</h3>
+                    <div style="margin-top:15px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        ${ws.map((w, i) => `
+                            <div style="font-size:14px; padding: 5px; border-bottom: 1px dashed #e2e8f0;">
+                                <strong>${i+1}.</strong> <span style="font-weight:bold; color:#0369a1;">${w.japanese}</span> (${w.english})
+                            </div>
+                        `).join('')}
+                    </div>` 
+            },
+            { 
+                id: 'download-mixed-quiz-btn', 
+                title: '混合実戦テスト', 
+                content: (ws) => {
+                    const shuf = [...ws].sort(()=>0.5-Math.random());
+                    const questions = shuf.map((w, i) => {
+                        const isEnToJa = Math.random() > 0.5;
+                        return {
+                            text: isEnToJa ? `${w.english} の和訳` : `「${w.japanese}」の英単語`,
+                            ans: isEnToJa ? w.japanese : w.english
+                        };
+                    });
+                    return `
+                        <h3 style="border-bottom: 2px solid #0369a1; padding-bottom:5px; margin-top:30px; color:#0369a1;">問題</h3>
+                        <div style="margin-top:15px;">
+                            ${questions.map((q, i) => `
+                                <div style="margin-bottom:20px; font-size: 15px;">
+                                    <strong style="color:#0f172a;">${i+1}.</strong> ${q.text} &nbsp;→&nbsp; <span style="color:#cbd5e1; letter-spacing: 2px;">__________________________________</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div style="page-break-before:always; height:1px;"></div>
+                        <h3 style="border-bottom: 2px solid #0369a1; padding-bottom:5px; margin-top:30px; color:#0369a1;">解答</h3>
+                        <div style="margin-top:15px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                            ${questions.map((q, i) => `
+                                <div style="font-size:14px; padding: 5px; border-bottom: 1px dashed #e2e8f0;">
+                                    <strong>${i+1}.</strong> <span style="font-weight:bold; color:#0369a1;">${q.ans}</span>
+                                </div>
+                            `).join('')}
+                        </div>`;
+                }
+            },
+            { 
+                id: 'download-sentence-quiz-btn', 
+                title: '例文穴埋めテスト', 
+                content: (ws) => {
+                    const valid = ws.filter(w => w.sentence);
+                    return `
+                        <h3 style="border-bottom: 2px solid #0369a1; padding-bottom:5px; margin-top:30px; color:#0369a1;">問題</h3>
+                        <div style="margin-top:15px;">
+                            ${valid.map((w, i) => {
+                                const base = w.english.split('/')[0].split(' ')[0].replace(/[^\w]/g, '');
+                                const blanked = w.sentence.replace(new RegExp(base+'\\w*','i'), ' ( ________________ ) ');
+                                return `
+                                    <div style="margin-bottom:25px; font-size:15px; line-height: 1.6;">
+                                        <strong>${i+1}.</strong> ${blanked}<br>
+                                        <span style="font-size:13px; color:#475569; margin-left: 15px;">和訳: ${w.sentence_ja}</span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                        <div style="page-break-before:always; height:1px;"></div>
+                        <h3 style="border-bottom: 2px solid #0369a1; padding-bottom:5px; margin-top:30px; color:#0369a1;">解答</h3>
+                        <div style="margin-top:15px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                            ${valid.map((w, i) => `
+                                <div style="font-size:14px; padding: 5px; border-bottom: 1px dashed #e2e8f0;">
+                                    <strong>${i+1}.</strong> <span style="font-weight:bold; color:#0369a1;">${w.english}</span>
+                                </div>
+                            `).join('')}
+                        </div>`;
+                }
+            },
+            { 
+                id: 'download-sentence-mixed-quiz-btn', 
+                title: '長文記述・和訳テスト', 
+                content: (ws) => {
+                    const valid = ws.filter(w => w.sentence).sort(()=>0.5-Math.random());
+                    const qs = [], as = [];
+                    valid.forEach((w) => {
+                        const base = w.english.split('/')[0].split(' ')[0].replace(/[^\w]/g, '');
+                        if(Math.random() > 0.5) {
+                            const blanked = w.sentence.replace(new RegExp(base+'\\w*','i'), ' ( ________________ ) ');
+                            qs.push({
+                                type: '記述',
+                                text: `空欄に当てはまる適切な単語を記入しなさい。<br><span style="color:#0f172a; font-weight:bold;">${blanked}</span><br><span style="font-size:13px; color:#475569;">(和訳: ${w.sentence_ja})</span>`
+                            });
+                            as.push(w.english);
+                        } else {
+                            const match = w.sentence.match(new RegExp(base+'\\w*','i'));
+                            const highlight = match ? match[0] : w.english;
+                            const replaced = w.sentence.replace(new RegExp(base+'\\w*','i'), `<u style="text-underline-offset: 4px; color: #ef4444; font-weight: bold;">${highlight}</u>`);
+                            qs.push({
+                                type: '和訳',
+                                text: `下線部の語に注意して、文全体を和訳しなさい。<br><span style="color:#0f172a; font-weight:bold;">${replaced}</span>`
+                            });
+                            as.push(`${w.japanese} <br><span style="font-size:12px; color:#64748b;">(全体の訳例: ${w.sentence_ja})</span>`);
+                        }
+                    });
+                    return `
+                        <h3 style="border-bottom: 2px solid #0369a1; padding-bottom:5px; margin-top:30px; color:#0369a1;">問題</h3>
+                        <div style="margin-top:15px;">
+                            ${qs.map((q, i) => `
+                                <div style="margin-bottom:25px; font-size: 15px; line-height:1.6;">
+                                    <strong>${i+1}.</strong> <span style="background-color:#e0f2fe; color:#0369a1; font-size:11px; font-weight:bold; padding:2px 6px; border-radius:4px; margin-right:5px; vertical-align:middle;">${q.type}</span> ${q.text}
+                                    <div style="border-bottom:1px dashed #cbd5e1; height:45px; margin-top:10px;"></div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div style="page-break-before:always; height:1px;"></div>
+                        <h3 style="border-bottom: 2px solid #0369a1; padding-bottom:5px; margin-top:30px; color:#0369a1;">解答</h3>
+                        <div style="margin-top:15px;">
+                            ${as.map((a, i) => `
+                                <div style="font-size:14px; margin-bottom: 12px; padding: 5px; border-bottom: 1px dashed #e2e8f0; line-height:1.5;">
+                                    <strong>${i+1}.</strong> <span style="font-weight:bold; color:#0369a1;">${a}</span>
+                                </div>
+                            `).join('')}
+                        </div>`;
+                }
+            }
+        ];
+
+        window.onload = () => {
+            pdfActions.forEach(act => {
+                const btn = document.getElementById(act.id);
+                if(btn) {
+                    btn.onclick = () => {
+                        const checks = document.querySelectorAll('.word-checkbox:checked');
+                        if (!checks.length) return customAlert('単語を1つ以上選択してください');
+                        const words = Array.from(checks).map(c => vocabularyData[c.dataset.index]);
+                        const w = window.open('', '_blank');
+                        w.document.write(`<html>
+                            <head>
+                                <title>${act.title}</title>
+                                <style>
+                                    body{font-family:'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; margin:50px; line-height:1.6; color:#1e293b;}
+                                    .app-title{text-align:center; font-size:13px; color:#64748b; margin-bottom:5px; letter-spacing:1px; font-weight:bold;}
+                                    h1{text-align:center; border-bottom:3px double #0369a1; padding-bottom:12px; margin-top:0; color:#0f172a; font-size: 24px;}
+                                    h2{background:#f1f5f9; padding:8px 15px; margin-top:30px; color:#1e293b; border-left: 5px solid #0ea5e9;}
+                                    ol li{margin-bottom:12px;}
+                                </style>
+                            </head>
+                            <body>
+                                <div class="app-title">${APP_TITLE}</div>
+                                <h1>${act.title}</h1>
+                                ${act.content(words)}
+                            </body>
+                        </html>`);
+                        w.document.close();
+                        setTimeout(() => w.print(), 500);
+                    };
+                }
+            });
+        };
+    </script>
+</body>
+</html>
